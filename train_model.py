@@ -234,7 +234,15 @@ with mlflow.start_run() as run:
     mlflow.sklearn.log_model(
     model,
     name="loan_approval_model",
-    skops_trusted_types=["numpy.dtype"]
+    skops_trusted_types=["numpy.dtype"],
+    pip_requirements=[
+        "mlflow",
+        "scikit-learn",
+        "pandas",
+        "numpy",
+        "joblib",
+        "skops"
+    ]
 )
 
     print("Model logged successfully!")
